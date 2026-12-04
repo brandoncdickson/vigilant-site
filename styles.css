@@ -44,6 +44,35 @@ body::before {
     linear-gradient(180deg, #071422 0%, #03070c 55%, #010306 100%);
 }
 
+/* A slow searchlight sweeping the dark. Static for people who turn motion off. */
+body::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: -25vh;
+  width: 160vmax;
+  height: 160vmax;
+  margin-left: -80vmax;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  background: conic-gradient(at 50% 0,
+    transparent 0deg 162deg,
+    rgba(111, 198, 242, 0.035) 170deg,
+    rgba(111, 198, 242, 0.09) 180deg,
+    rgba(111, 198, 242, 0.035) 190deg,
+    transparent 198deg 360deg);
+  animation: searchlight 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes searchlight {
+  from { transform: rotate(-32deg); }
+  to { transform: rotate(32deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; transform: rotate(-12deg); }
+}
+
 img, svg, video, iframe { max-width: 100%; }
 img { height: auto; }
 
