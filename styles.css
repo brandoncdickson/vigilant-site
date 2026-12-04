@@ -541,8 +541,9 @@ a.logo-card:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; 
 .license-grid strong { color: #fff; font-size: 1.05rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 /* Team */
-.team-grid { display: grid; gap: 28px; grid-template-columns: 1fr; max-width: 860px; margin: 0 auto; }
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; max-width: 860px; margin: 0 auto; }
 .team-card {
+  flex: 1 1 100%;
   display: grid;
   justify-items: center;
   gap: 6px;
@@ -571,6 +572,20 @@ a.logo-card:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; 
   object-fit: cover;
   border-radius: 50%;
   border: 4px solid var(--bg);
+}
+.team-photo-initials > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+  background: var(--bg-2);
+  color: var(--sky);
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 .team-card h3 { margin: 0; font-size: 1.4rem; }
 .team-role { margin: 0; color: var(--sky); font-weight: 600; }
@@ -802,7 +817,7 @@ a.logo-card:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; 
   .logo-grid { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .license-grid { grid-template-columns: repeat(3, 1fr); }
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-card { flex: 0 1 calc(50% - 14px); }
   .brand-card { grid-template-columns: 220px 1fr; gap: 26px; align-items: center; }
 }
 @media (min-width: 760px) {
