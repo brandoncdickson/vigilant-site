@@ -1,6 +1,6 @@
 :root {
-  --bg: #050b12;
-  --bg-2: #0a1724;
+  --bg: #03070c;
+  --bg-2: #08121c;
   --panel: rgba(11, 27, 42, 0.78);
   --line: rgba(126, 186, 222, 0.18);
   --text: #eaf2f8;
@@ -25,12 +25,23 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
   color: var(--text);
-  background:
-    radial-gradient(1100px 620px at 8% -12%, rgba(11, 74, 99, 0.45), transparent 62%),
-    radial-gradient(900px 520px at 108% 8%, rgba(31, 120, 173, 0.18), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   overflow-x: clip;
   min-height: 100vh;
+}
+
+/* SHADOW theme: one cold light from above, the rest of the page falls into shadow. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% -12%, rgba(111, 198, 242, 0.14), transparent 70%),
+    linear-gradient(115deg, transparent 38%, rgba(0, 0, 0, 0.42) 78%),
+    radial-gradient(120% 80% at 50% 115%, rgba(0, 0, 0, 0.8), transparent 60%),
+    linear-gradient(180deg, #071422 0%, #03070c 55%, #010306 100%);
 }
 
 img, svg, video, iframe { max-width: 100%; }
