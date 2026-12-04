@@ -1,6 +1,6 @@
 # Vigilant Integrated Security
 
-> Vigilant Integrated Security is a security integrator based in Indian Trail, North Carolina. It leases solar-powered security camera trailers to construction sites across the Charlotte region and installs commercial security systems.
+> Vigilant Integrated Security is a security integrator based in Indian Trail, North Carolina. It offers monitored solar security cameras and leased solar camera trailers, with every alarm checked by AI and a UL-listed central station, and installs nationwide through partner installers. It also designs and installs commercial camera and access control systems.
 
 Contact: (704) 796-3820 · https://vigilantintegratedsecurity.com
 
@@ -9,7 +9,7 @@ Contact: (704) 796-3820 · https://vigilantintegratedsecurity.com
 - Customer login: https://portal.vigilantintegratedsecurity.com
 
 ## Solar security cameras
-- [Solar security cameras](https://vigilantintegratedsecurity.com/solar-cameras.html): monitored 4G solar camera kits that mount on existing posts, poles or containers. $200 per camera for the install and $200 per camera per month, with dusk-to-dawn AI and operator monitoring (extra hours or 24/7 cost more). No limit on cameras per site.
+- [Solar security cameras](https://vigilantintegratedsecurity.com/solar-cameras.html): monitored 4G solar camera kits that mount on existing posts, poles or containers. Dusk-to-dawn AI and operator monitoring is standard (extra hours or 24/7 cost more), priced per camera by quote. No limit on cameras per site.
 - [Solar cameras vs. renting a trailer](https://vigilantintegratedsecurity.com/solar-cameras-vs-trailer-rental.html)
 - [Construction sites](https://vigilantintegratedsecurity.com/solar-cameras-construction.html)
 - [Home builders](https://vigilantintegratedsecurity.com/solar-cameras-home-builders.html)
@@ -27,6 +27,10 @@ Contact: (704) 796-3820 · https://vigilantintegratedsecurity.com
 - [Rock Hill, SC](https://vigilantintegratedsecurity.com/trailers/rock-hill/)
 - [Fort Mill, SC](https://vigilantintegratedsecurity.com/trailers/fort-mill/)
 - [Statesville, NC](https://vigilantintegratedsecurity.com/trailers/statesville/)
+
+## Public sector and partners
+- [Public sector](https://vigilantintegratedsecurity.com/public-sector.html): solar cameras and camera trailers for parks, public works yards, schools and other public sites, as a monthly service.
+- [Partner program](https://vigilantintegratedsecurity.com/partners.html): referral partners and resellers of Vigilant-monitored cameras and trailers.
 
 ## Guides
 - [How much does a construction camera trailer cost to lease?](https://vigilantintegratedsecurity.com/trailers/guides/camera-trailer-cost/)
