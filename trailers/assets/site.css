@@ -35,7 +35,7 @@
 
 /* Section spacing helpers */
 .section-tight { padding: 56px 0; }
-.t-split { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+.t-split { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 
 /* Local coverage */
 .t-places { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -49,12 +49,10 @@
   height: 8px;
   border-radius: 50%;
   background: var(--sky);
-  box-shadow: 0 0 10px rgba(111, 198, 242, 0.7);
 }
 .t-panel {
   padding: 28px 26px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--sky);
   border-radius: var(--radius);
   background: var(--panel);
 }
@@ -117,7 +115,7 @@
 }
 .pill-links a:hover, .pill-links a:focus-visible { border-color: var(--sky); color: #fff; box-shadow: var(--glow); }
 .t-areas h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin-bottom: 18px; }
-.tile-grid { grid-template-columns: 1fr; }
+.tile-grid { grid-template-columns: minmax(0, 1fr); }
 .tile-grid a small { display: block; margin-top: 2px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
 
 /* Quote form */
@@ -148,14 +146,14 @@
 }
 
 @media (min-width: 640px) {
-  .tile-grid { grid-template-columns: repeat(2, 1fr); }
+  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .article { padding: 40px; }
-  .t-places { grid-template-columns: repeat(2, 1fr); gap: 12px 24px; }
+  .t-places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
 }
 @media (min-width: 960px) {
-  .t-split { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .t-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
   .t-split.faq-split { grid-template-columns: 0.8fr 1.2fr; }
-  .cards.cards-3 { grid-template-columns: repeat(3, 1fr); }
-  .tile-grid { grid-template-columns: repeat(3, 1fr); }
-  .tile-grid.tile-wide { grid-template-columns: 1fr; }
+  .cards.cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile-grid.tile-wide { grid-template-columns: minmax(0, 1fr); }
 }
