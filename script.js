@@ -19,7 +19,7 @@
     });
   }
 
-  // Lead form: submit to the Google Form in the background and show a thank-you
+  // Lead form: submit to the Google Form and the CRM in the background and show a thank-you
   var form = document.getElementById('lead-form');
   var success = document.getElementById('form-success');
   if (form && success && window.fetch && window.URLSearchParams) {
@@ -53,6 +53,30 @@
       return params;
     };
 
+    // The same request also goes to the CRM's leads board. The Google Form stays the record of
+    // last resort, so a CRM that is down never costs a request and never shows the visitor an error.
+    var CRM_LEAD_URL = 'https://crm.vigilantintegratedsecurity.ai/public/lead';
+    var sendToCrm = function () {
+      try {
+        var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+        var picked = form.querySelector('input[name="entry.961630538"]:checked');
+        var chip = picked && picked.parentNode.querySelector('span');
+        var ticked = function (name) { var el = form.querySelector('input[type="checkbox"][name="' + name + '"]'); return !!(el && el.checked); };
+        fetch(CRM_LEAD_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: val('f-name'), email: val('f-email'), phone: val('f-phone'),
+            address: val('f-address'), state: val('f-state'),
+            service: chip ? chip.textContent.trim() : '',
+            message: val('f-goals'),
+            consent_calls: ticked('entry.1358004538'), consent_texts: ticked('entry.351853349')
+          })
+        }).catch(function () {});
+      } catch (err) {}
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (trap && trap.value) { showSuccess(); return; }
@@ -60,6 +84,7 @@
       submitBtn.disabled = true;
       statusEl.classList.remove('is-error');
       statusEl.textContent = 'Sending your request...';
+      sendToCrm();
       fetch(form.action, {
         method: 'POST',
         mode: 'no-cors',
