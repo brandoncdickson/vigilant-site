@@ -1011,3 +1011,95 @@ a.logo-card:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; 
   .promo-body { padding: 40px 36px 34px; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .promo[open] { animation: none; } }
+
+/* Grouped menu: Solutions, Who we serve and Company open as small panels on desktop
+   and show as labeled groups in the phone menu */
+.nav-group { position: relative; }
+.nav-group-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nav-group-btn::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.nav-group-btn:hover, .nav-group-btn:focus-visible, .nav-group.is-open .nav-group-btn { color: #fff; }
+.nav-group-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; border-radius: 4px; }
+.nav-group.is-current > .nav-group-btn { color: #fff; text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.nav-sub a[aria-current="page"] { color: #fff; }
+@media (min-width: 1080px) {
+  .nav-sub {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: -18px;
+    z-index: 25;
+    display: none;
+    flex-direction: column;
+    min-width: 250px;
+    padding: 8px;
+    background: #07121c;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+  .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px; }
+  .nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub, .nav-group.is-open .nav-sub { display: flex; }
+  .nav-group:hover .nav-group-btn::after, .nav-group.is-open .nav-group-btn::after { transform: translateY(1px) rotate(-135deg); }
+  .nav-sub a { padding: 10px 12px; border-radius: 8px; }
+  .nav-sub a:hover, .nav-sub a:focus-visible { background: rgba(111, 198, 242, 0.08); }
+  .nav-sub a[aria-current="page"] { text-decoration: none; background: rgba(111, 198, 242, 0.1); }
+}
+@media (max-width: 1079px) {
+  .nav.is-open .nav-links { max-height: calc(100vh - 72px); overflow-y: auto; }
+  .nav-group { grid-column: 1 / -1; }
+  .nav-group-btn {
+    pointer-events: none;
+    padding: 14px 4px 2px;
+    color: var(--sky);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-group-btn::after { display: none; }
+  .nav-group.is-current > .nav-group-btn { text-decoration: none; }
+  .nav-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .nav-sub a { white-space: normal; }
+}
+
+/* Footer in labeled columns */
+.footer-inner { align-items: flex-start; }
+.footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; flex: 1 1 560px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.footer-col a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.footer-col a:hover, .footer-col a:focus-visible { color: #fff; }
+.footer-head { color: #fff; font-weight: 700; margin-bottom: 2px !important; }
+@media (min-width: 900px) { .footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Quote page */
+.contact-page { padding-top: 56px; }
+.contact-page h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 14px; }
+
+/* Real field photos (LCS Cam page) */
+.photo-pair { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+.photo-pair figure { margin: 0; }
+.photo-pair img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.photo-pair figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+@media (min-width: 760px) {
+  .photo-pair { grid-template-columns: 4fr 3fr; align-items: start; }
+  .photo-pair img { height: 440px; }
+}

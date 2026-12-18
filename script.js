@@ -129,3 +129,51 @@
     if (primary) primary.focus();
   }, 1500);
 })();
+
+// Menu groups: click or keyboard opens a group's links on desktop; one open at a time.
+(function () {
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
+  if (!groups.length) return;
+  var closeAll = function (except) {
+    groups.forEach(function (g) {
+      if (g === except) return;
+      g.classList.remove('is-open');
+      var b = g.querySelector('.nav-group-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  };
+  groups.forEach(function (g) {
+    var btn = g.querySelector('.nav-group-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var open = !g.classList.contains('is-open');
+      closeAll(g);
+      g.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    g.addEventListener('focusout', function (e) {
+      if (!g.contains(e.relatedTarget)) {
+        g.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.nav-group')) closeAll();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('.nav-group.is-open');
+    closeAll();
+    if (open) { var b = open.querySelector('.nav-group-btn'); if (b) b.focus(); }
+  });
+})();
+
+// Quote page: a link like contact.html?service=solar picks that service on the form.
+(function () {
+  if (!window.URLSearchParams) return;
+  var key = new URLSearchParams(window.location.search).get('service');
+  if (!key) return;
+  var input = document.querySelector('#lead-form input[data-key="' + key.replace(/[^a-z]/g, '') + '"]');
+  if (input) input.checked = true;
+})();
