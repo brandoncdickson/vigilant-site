@@ -100,3 +100,32 @@
     });
   }
 })();
+
+// Home page announcement popup: shows once, then stays closed for this visitor.
+(function () {
+  var dialog = document.getElementById('lcs-popup');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  var KEY = 'vis-popup-lcs-cam-2026-12';
+  var seen = function () { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  var remember = function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  if (seen() || window.location.hash) return;
+
+  var close = function () { remember(); if (dialog.open) dialog.close(); };
+  dialog.querySelectorAll('[data-promo-close]').forEach(function (btn) {
+    btn.addEventListener('click', close);
+  });
+  dialog.querySelectorAll('[data-promo-dismiss]').forEach(function (link) {
+    link.addEventListener('click', remember);
+  });
+  // Esc closes the dialog natively; remember that too.
+  dialog.addEventListener('cancel', remember);
+  // A click on the dark backdrop closes it.
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
+
+  window.setTimeout(function () {
+    if (seen() || document.querySelector('.nav.is-open')) return;
+    dialog.showModal();
+    var primary = dialog.querySelector('.btn-main');
+    if (primary) primary.focus();
+  }, 1500);
+})();
