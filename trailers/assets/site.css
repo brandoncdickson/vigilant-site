@@ -9,7 +9,10 @@
 .t-photo {
   position: relative;
   margin: 0;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid rgba(111, 198, 242, 0.35);
