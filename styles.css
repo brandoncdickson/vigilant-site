@@ -1093,3 +1093,13 @@ a.logo-card:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; 
 /* Quote page */
 .contact-page { padding-top: 56px; }
 .contact-page h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 14px; }
+
+/* Real field photos (LCS Cam page) */
+.photo-pair { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+.photo-pair figure { margin: 0; }
+.photo-pair img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.photo-pair figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+@media (min-width: 760px) {
+  .photo-pair { grid-template-columns: 4fr 3fr; align-items: start; }
+  .photo-pair img { height: 440px; }
+}
