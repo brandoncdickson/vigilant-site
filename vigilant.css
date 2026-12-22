@@ -1,0 +1,102 @@
+/* Vigilant shared design, "Watch log" direction, chosen Dec 22, 2026.
+   One file for every Vigilant screen. Read DESIGN.md beside it before changing anything. */
+@font-face{font-family:'Libre Franklin';font-weight:400;font-display:swap;src:url(fonts/libre-franklin-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:500;font-display:swap;src:url(fonts/libre-franklin-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:600;font-display:swap;src:url(fonts/libre-franklin-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:700;font-display:swap;src:url(fonts/libre-franklin-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-weight:800;font-display:swap;src:url(fonts/libre-franklin-latin-800-normal.woff2) format('woff2')}
+
+:root{
+  --v-teal:#0c4860;      /* the wordmark color: links, header rule, primary button */
+  --v-ink:#14191c;       /* text and section rules */
+  --v-soft:#4c565c;      /* secondary text */
+  --v-rule:#d8dcdf;      /* row lines */
+  --v-field:#77828a;     /* input borders */
+  --v-paper:#ffffff;
+  --v-shade:#f1f3f4;     /* hover, disabled */
+  --v-police:#a3231b;    /* police called, and errors. Nothing else. */
+  --v-wait:#8a5300;      /* waiting on someone */
+  --v-ok:#1d6b3c;        /* paid, signed, camera online */
+  --v-radius:2px;
+  --v-font:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;
+}
+/* Dark: always with data-theme="night" (operator screens), otherwise when the phone or computer is set to dark. */
+[data-theme="night"]{
+  --v-teal:#86c5dc;--v-ink:#e8eaeb;--v-soft:#a9b1b5;--v-rule:#33393c;--v-field:#7d888e;
+  --v-paper:#141617;--v-shade:#202325;--v-police:#ff8a7d;--v-wait:#e6b366;--v-ok:#7fce9a;
+  color-scheme:dark;
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --v-teal:#86c5dc;--v-ink:#e8eaeb;--v-soft:#a9b1b5;--v-rule:#33393c;--v-field:#7d888e;
+    --v-paper:#141617;--v-shade:#202325;--v-police:#ff8a7d;--v-wait:#e6b366;--v-ok:#7fce9a;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--v-font);font-size:15px;line-height:1.4;color:var(--v-ink);background:var(--v-paper);font-variant-numeric:tabular-nums}
+img{display:block}
+a{color:var(--v-teal);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--v-teal);outline-offset:2px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+h2{font-size:14px;font-weight:700;margin:22px 0 0;padding-bottom:6px;border-bottom:1.5px solid var(--v-ink);display:flex;justify-content:space-between;gap:12px}
+h2 span{font-weight:400;color:var(--v-soft)}
+.lede{margin:0 0 20px;font-size:17px}
+.soft{color:var(--v-soft)}
+
+/* header */
+.v-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 40px;padding:0 48px;min-height:68px;border-bottom:3px solid var(--v-teal)}
+.v-head img{height:50px;width:auto}
+.v-nav{display:flex;flex-wrap:wrap;gap:6px 28px;align-self:stretch}
+.v-nav a{display:flex;align-items:center;min-height:44px;color:var(--v-ink);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-3px}
+.v-nav a[aria-current="page"]{border-color:var(--v-ink);font-weight:700}
+.v-me{margin-left:auto;color:var(--v-soft);font-size:14px}
+.v-main{padding:30px 48px}
+.v-split{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px}
+.v-foot{padding:14px 48px;color:var(--v-soft);font-size:12.5px}
+
+/* controls */
+.v-btn{font:600 15px var(--v-font);min-height:44px;padding:0 18px;border-radius:var(--v-radius);border:1.5px solid var(--v-teal);background:var(--v-teal);color:var(--v-paper);cursor:pointer}
+.v-btn.second{background:var(--v-paper);color:var(--v-teal)}
+.v-btn:hover{filter:brightness(1.15)}
+.v-btn:disabled{background:var(--v-shade);border-color:var(--v-rule);color:var(--v-soft);cursor:not-allowed;filter:none}
+.v-input{width:100%;font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--v-field);border-radius:var(--v-radius);background:var(--v-paper);color:var(--v-ink)}
+.v-input[aria-invalid="true"]{border-color:var(--v-police)}
+.v-error{color:var(--v-police);font-weight:600}
+.v-empty{padding:20px 0;border-bottom:1px solid var(--v-rule);color:var(--v-soft)}
+
+/* status is a plain word in color, never a pill */
+.v-police{color:var(--v-police);font-weight:700}
+.v-wait{color:var(--v-wait);font-weight:600}
+.v-ok{color:var(--v-ok);font-weight:600}
+
+/* the log row: time, picture, what happened, answer, files */
+.v-log{display:grid;grid-template-columns:92px 144px minmax(0,1fr) 190px 92px;gap:18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--v-rule)}
+.v-log time{font-size:18px;font-weight:600;white-space:nowrap}
+.v-log img{width:144px;height:81px;object-fit:cover}
+.v-log .what{font-weight:700;font-size:16px}
+.v-log .where{color:var(--v-soft);font-size:13.5px}
+.v-log .ask{color:var(--v-soft);font-size:13.5px}
+.v-log .ask a{margin-right:14px}
+.v-log .files{display:flex;flex-direction:column;gap:4px}
+.v-list a{display:block;padding:9px 0;border-bottom:1px solid var(--v-rule);text-decoration:none}
+
+/* tables */
+.v-table{width:100%;border-collapse:collapse}
+.v-table th{text-align:left;font-size:13px;font-weight:600;color:var(--v-soft);padding:6px 10px 6px 0;border-bottom:1px solid var(--v-rule)}
+.v-table td{padding:9px 10px 9px 0;border-bottom:1px solid var(--v-rule);vertical-align:top}
+.v-table .n{text-align:right;white-space:nowrap}
+
+@media (max-width:760px){
+  .v-head,.v-main,.v-foot{padding-left:16px;padding-right:16px}
+  .v-head{padding-top:10px}
+  .v-me{display:none}
+  .v-split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .v-log{grid-template-columns:112px minmax(0,1fr);gap:6px 12px}
+  .v-log time{grid-column:1/-1}
+  .v-log img{width:112px;height:63px}
+  .v-log .ask,.v-log .files{grid-column:2}
+  .v-log .files{flex-direction:row;gap:14px}
+  .v-scroll{overflow-x:auto}
+}
