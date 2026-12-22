@@ -85,7 +85,9 @@
       statusEl.classList.remove('is-error');
       statusEl.textContent = 'Sending your request...';
       sendToCrm();
-      fetch(form.action, {
+      // Built here so the address isn't sitting in the page's HTML for form-spam bots to read.
+      var backupUrl = 'https://docs.google.com/forms/d/e/' + ['1FAIpQLSd6uXtL1ZwCKx9wFtKQV6', 'p0tEOZj57syOWhzwm-7Z6sCqeZTA'].join('') + '/formResponse';
+      fetch(backupUrl, {
         method: 'POST',
         mode: 'no-cors',
         body: leadPayload()
