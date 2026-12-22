@@ -124,12 +124,13 @@
   // A click on the dark backdrop closes it.
   dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
 
+  // On the home page it waits until the clip has finished.
   window.setTimeout(function () {
     if (seen() || document.querySelector('.nav.is-open')) return;
     dialog.showModal();
     var primary = dialog.querySelector('.btn-main');
     if (primary) primary.focus();
-  }, 1500);
+  }, document.getElementById('film') ? 14000 : 1500);
 })();
 
 // Menu groups: click or keyboard opens a group's links on desktop; one open at a time.
