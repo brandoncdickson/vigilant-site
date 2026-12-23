@@ -139,6 +139,18 @@ p { margin: 0 0 1em; }
 .affiliations .logo-card { width: 170px; height: 88px; }
 .affiliations .logo-card img { max-height: 56px; }
 .affiliations p { flex: 1 1 260px; max-width: 420px; margin: 0; color: var(--v-soft); }
+.cam-rows { border-top: 1px solid var(--v-rule); }
+.cam-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--v-rule); }
+.cam-row h3 { margin: 0 0 6px; }
+.cam-row p { margin: 0 0 8px; max-width: 60ch; color: var(--v-soft); }
+.logo-grid.cam-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cam-list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.cam-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; color: var(--v-soft); }
+.cam-name { min-width: 170px; font: 900 34px/1 var(--n-big, var(--v-font)); text-transform: uppercase; color: var(--v-ink); }
+@media (min-width: 960px) {
+  .cam-row { grid-template-columns: 320px minmax(0, 1fr); gap: 40px; }
+  .logo-grid.cam-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* Team */
 .team-grid { display: flex; flex-wrap: wrap; gap: 36px 32px; }
