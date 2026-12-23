@@ -17,7 +17,7 @@
   <script>if (location.hash === "#assessment") location.replace("contact.html");</script>
   <link rel="stylesheet" href="vigilant.css?v=1">
   <link rel="stylesheet" href="styles.css?v=23">
-  <link rel="stylesheet" href="night.css?v=2">
+  <link rel="stylesheet" href="night.css?v=3">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Vigilant Integrated Security", "url": "https://vigilantintegratedsecurity.com/", "telephone": "+1-704-796-3820", "image": "https://vigilantintegratedsecurity.com/assets/og-image.jpg", "areaServed": ["Charlotte, NC", "North Carolina", "South Carolina"], "description": "Monitored solar security cameras and leased camera trailers, plus commercial camera and access control systems."}</script>
 </head>
 <body>
@@ -91,6 +91,17 @@
         <div class="stage">
           <svg id="site" viewBox="0 0 720 640" tabindex="0" role="application" aria-label="Mini game: a plan of a sample jobsite. Try to walk to the copper without entering a camera's view."></svg>
           <div class="stage-bar"><span id="sneak-state" role="status">A sample jobsite</span><button class="btn btn-main" type="button" id="sneak-go">Start</button></div>
+          <form class="offer" id="offer" novalidate hidden>
+            <p class="offer-head">Caught. Here&rsquo;s $50 off installation for every camera, plus a free site assessment.</p>
+            <div class="offer-row">
+              <label class="sr-only" for="offer-email">Email address</label>
+              <input id="offer-email" type="email" autocomplete="email" placeholder="you@company.com" required>
+              <input class="offer-trap" id="offer-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn btn-main" type="submit">Email my code</button>
+            </div>
+            <p class="offer-note">We&rsquo;ll email your code and may follow up about your site. New customers only, one per business. <a href="privacy.html">Privacy policy</a></p>
+            <p class="offer-status" id="offer-status" role="status"></p>
+          </form>
         </div>
         <div class="sneak-under">
           <ol class="sneak-log" id="sneak-log" aria-live="polite"><li class="idle">Nothing yet. The site is quiet.</li></ol>
@@ -319,6 +330,6 @@
 
   <script src="script.js?v=14"></script>
   <script src="night.js?v=2"></script>
-  <script src="game.js?v=1"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>

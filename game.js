@@ -91,6 +91,35 @@
   var log = $('sneak-log'), state = $('sneak-state'), go = $('sneak-go');
   var calm = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // The $50-a-camera installation code: shown once the player is caught. The CRM emails it and files the lead.
+  var OFFER_URL = 'https://crm.vigilantintegratedsecurity.ai/public/offer';
+  var offer = $('offer'), asked = false;
+  var tellOffer = function (s, bad) {
+    var el = $('offer-status');
+    el.textContent = s;
+    el.className = bad ? 'offer-status bad' : 'offer-status';
+  };
+  if (offer) offer.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var box = $('offer-email'), button = offer.querySelector('button');
+    if (!box.value || !box.checkValidity()) { tellOffer('Enter your email address.', true); box.focus(); return; }
+    button.disabled = true;
+    tellOffer('Sending...');
+    root.fetch(OFFER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: box.value.trim(), website: $('offer-website').value })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      asked = true;
+      offer.classList.add('sent');
+      tellOffer('Check your email. Your code is on its way.');
+    }).catch(function () {
+      button.disabled = false;
+      tellOffer('We couldn\u2019t send it. Call (704) 796-3820 and ask for the $50 installation offer.', true);
+    });
+  });
+
   var flash = doc.body.appendChild(doc.createElement('div'));
   var flashTimer = 0;
   flash.className = 'police-flash';
@@ -160,6 +189,7 @@
     box.style.display = 'none';
     svg.classList.remove('playing', 'alarmed');
     lights(false);
+    if (offer && !asked) offer.hidden = true;
     note('Nothing yet. The site is quiet.');
     draw();
   }
@@ -216,6 +246,7 @@
     svg.classList.remove('playing');
     svg.classList.add('alarmed');
     lights(true);
+    if (offer) offer.hidden = false;
     box.style.display = '';
     // keep the label inside the map
     var shift = Math.min(0, W - 8 - (pos.x + 113));
