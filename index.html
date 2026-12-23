@@ -17,7 +17,7 @@
   <script>if (location.hash === "#assessment") location.replace("contact.html");</script>
   <link rel="stylesheet" href="vigilant.css?v=1">
   <link rel="stylesheet" href="styles.css?v=23">
-  <link rel="stylesheet" href="night.css?v=1">
+  <link rel="stylesheet" href="night.css?v=2">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Vigilant Integrated Security", "url": "https://vigilantintegratedsecurity.com/", "telephone": "+1-704-796-3820", "image": "https://vigilantintegratedsecurity.com/assets/og-image.jpg", "areaServed": ["Charlotte, NC", "North Carolina", "South Carolina"], "description": "Monitored solar security cameras and leased camera trailers, plus commercial camera and access control systems."}</script>
 </head>
 <body>
@@ -82,33 +82,20 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="game">
       <div class="container sneak">
-        <div>
+        <div class="sneak-side">
           <h2>Now try to get past us.</h2>
-          <p class="sneak-lead">Tap anywhere on this jobsite to walk in, and see what happens at our end.</p>
-          <ol class="sneak-log" id="sneak-log" aria-live="polite"><li class="idle">Nothing yet. The site is quiet.</li></ol>
-          <div class="cta-row" style="margin-top:22px">
-            <button class="btn btn-main" type="button" id="walk-in">Walk in the gate</button>
-            <a class="btn btn-ghost" href="contact.html">Protect my site</a>
-          </div>
+          <p class="sneak-lead">The copper is right there. Get to it without a camera seeing you. Tap or drag where you want to walk, or use the arrow keys.</p>
         </div>
         <div class="stage">
-          <svg id="site" viewBox="0 0 860 600" role="img" aria-label="Plan of a sample jobsite with camera coverage">
-            <path d="M370 560H40V40H820V560H480" fill="none" stroke="#8c99b0" stroke-width="2" stroke-dasharray="10 7"/>
-            <text class="lbl" x="392" y="583">GATE</text>
-            <rect class="bld" x="90" y="90" width="210" height="130"/><text class="lbl" x="104" y="112">HOUSE FRAME</text>
-            <rect class="bld" x="620" y="80" width="150" height="60"/><text class="lbl" x="634" y="115">CONTAINER</text>
-            <rect class="bld" x="640" y="400" width="130" height="100"/><text class="lbl" x="654" y="424">MATERIALS</text>
-            <rect class="bld" x="80" y="420" width="90" height="70"/><text class="lbl" x="88" y="512">FUEL</text>
-            <path class="cone" data-n="Trailer, camera 1" d="M430 300L250 560H610Z"/>
-            <path class="cone" data-n="Trailer, camera 2" d="M430 300L820 110V390Z"/>
-            <path class="cone" data-n="Trailer, camera 3" d="M430 300L40 250V560L170 560Z"/>
-            <path class="cone" data-n="Trailer, camera 4" d="M430 300L300 40H640Z"/>
-            <g transform="translate(430 300)"><rect x="-26" y="-18" width="52" height="36" fill="#eef1f6"/><circle r="7" fill="#0c4860"/><text class="lbl" x="-30" y="40" style="fill:#eef1f6">TRAILER</text></g>
-            <g id="intruder" style="display:none"><ellipse rx="30" ry="9" cx="16" cy="6" fill="#000" opacity=".6"/><circle r="11" fill="#ff5a4d"/><circle r="22" fill="none" stroke="#ff5a4d" stroke-width="2"/></g>
-          </svg>
-          <div class="stage-bar"><span id="sneak-state">All quiet</span><span>A sample site, to show the steps</span></div>
+          <svg id="site" viewBox="0 0 720 640" tabindex="0" role="application" aria-label="Mini game: a plan of a sample jobsite. Try to walk to the copper without entering a camera's view."></svg>
+          <div class="stage-bar"><span id="sneak-state" role="status">A sample jobsite</span><button class="btn btn-main" type="button" id="sneak-go">Start</button></div>
+        </div>
+        <div class="sneak-under">
+          <ol class="sneak-log" id="sneak-log" aria-live="polite"><li class="idle">Nothing yet. The site is quiet.</li></ol>
+          <p class="sneak-note">A sample site for fun, not a real camera layout.</p>
+          <div class="cta-row"><a class="btn btn-ghost" href="contact.html">Protect my site</a></div>
         </div>
       </div>
     </section>
@@ -330,7 +317,8 @@
 
   <a class="mobile-cta" href="contact.html">Get a quote</a>
 
-  <script src="script.js?v=13"></script>
-  <script src="night.js?v=1"></script>
+  <script src="script.js?v=14"></script>
+  <script src="night.js?v=2"></script>
+  <script src="game.js?v=1"></script>
 </body>
 </html>

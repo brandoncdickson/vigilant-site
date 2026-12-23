@@ -141,9 +141,14 @@ window.addBookingButton = function (box) {
   // A click on the dark backdrop closes it.
   dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
 
-  // On the home page it waits until the clip has finished.
+  // On the home page it waits until the clip has finished, and never covers the mini game.
   window.setTimeout(function () {
     if (seen() || document.querySelector('.nav.is-open')) return;
+    var game = document.getElementById('site');
+    if (game) {
+      var box = game.getBoundingClientRect();
+      if (game.classList.contains('used') || (box.top < window.innerHeight * 0.6 && box.bottom > window.innerHeight * 0.4)) return;
+    }
     dialog.showModal();
     var primary = dialog.querySelector('.btn-main');
     if (primary) primary.focus();
