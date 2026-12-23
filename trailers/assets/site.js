@@ -5,7 +5,7 @@ document.querySelectorAll(".qform").forEach(function(f){
   e.preventDefault();
   var d=new FormData(f), note=f.querySelector(".formnote"), btn=f.querySelector(".btn-submit");
   var val=function(k){ return String(d.get(k)||"").trim(); };
-  var done=function(){ f.reset(); note.textContent="Thanks, we have your request and will be in touch."; };
+  var done=function(){ f.reset(); note.textContent="Thanks, we have your request and will be in touch."; if(window.addBookingButton) window.addBookingButton(note); };
   var byEmail=function(){
    var lines=[];
    d.forEach(function(v,k){ if(v && k!=="website") lines.push(k.charAt(0).toUpperCase()+k.slice(1)+": "+v); });

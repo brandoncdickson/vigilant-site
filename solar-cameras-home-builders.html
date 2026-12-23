@@ -225,7 +225,7 @@
       e.preventDefault();
       var d=new FormData(f), note=f.querySelector(".formnote"), btn=f.querySelector(".btn-submit");
       var val=function(k){ return String(d.get(k)||"").trim(); };
-      var done=function(){ f.reset(); note.textContent="Thanks, we have your request and will be in touch."; };
+      var done=function(){ f.reset(); note.textContent="Thanks, we have your request and will be in touch."; if(window.addBookingButton) window.addBookingButton(note); };
       var failed=function(){ note.textContent="We couldn't send your request. Please call us at (704) 796-3820."; };
       if(val("website") || Date.now()-loadedAt<3000){ done(); return; }
       btn.disabled=true; note.textContent="Sending your request...";

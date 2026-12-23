@@ -1,3 +1,19 @@
+// Booking page for the "Pick a time" button shown after a quote request is sent (contact page, city trailer
+// pages and the home builders page all use this one line). Must start with https://. Empty = no button.
+var BOOKING_URL = '';
+
+// Adds the "Pick a time" button to the end of a thank-you message. Does nothing while BOOKING_URL is empty.
+window.addBookingButton = function (box) {
+  if (!box || !/^https:\/\//.test(BOOKING_URL) || box.querySelector('.booking-link')) return;
+  var link = document.createElement('a');
+  link.className = 'btn btn-main booking-link';
+  link.href = BOOKING_URL;
+  link.textContent = 'Pick a time';
+  link.style.marginTop = '12px';
+  if (box.tagName === 'P') box.appendChild(document.createElement('br'));
+  box.appendChild(link);
+};
+
 (function () {
   // Mobile menu
   var nav = document.querySelector('.nav');
@@ -35,6 +51,7 @@
       var first = nameInput && nameInput.value.trim() ? nameInput.value.trim().split(/\s+/)[0] : '';
       document.getElementById('success-name').textContent = first ? ', ' + first : '';
       form.hidden = true;
+      window.addBookingButton(success);
       success.hidden = false;
       success.focus();
     };
