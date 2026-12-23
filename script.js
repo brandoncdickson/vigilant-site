@@ -1,6 +1,6 @@
 // Booking page for the "Pick a time" button shown after a quote request is sent (contact page, city trailer
 // pages and the home builders page all use this one line). Must start with https://. Empty = no button.
-var BOOKING_URL = '';
+var BOOKING_URL = 'https://calendar.app.google/YcVhMFco514RWAKz5';
 
 // Adds the "Pick a time" button to the end of a thank-you message. Does nothing while BOOKING_URL is empty.
 window.addBookingButton = function (box) {
