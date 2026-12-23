@@ -114,13 +114,20 @@ h3 { font-size:20px; font-weight:800; }
 @media (max-width:600px){ .stage .lbl { font-size:22px; } .stage-bar { padding:12px; } }
 
 /* caught: the $50 code */
-.offer { border-top:1px solid var(--v-rule); padding:16px; }
-.offer[hidden] { display:none; }
-.offer-head { font-weight:800; font-size:17px; margin:0 0 12px; }
+.offer { position:fixed; inset:0; margin:auto; z-index:70; width:min(460px, calc(100vw - 24px)); height:fit-content; max-height:calc(100vh - 24px); overflow:auto; padding:0; background:var(--v-shade); color:var(--v-ink); border:1px solid var(--v-field); border-top:3px solid var(--v-police); border-radius:2px; }
+.offer:not([open]) { display:none; }
+.offer::backdrop { background:rgba(2,4,8,.72); }
+.offer form { position:relative; padding:22px 18px 18px; }
+.offer-close { position:absolute; top:6px; right:6px; width:44px; height:44px; display:grid; place-items:center; font-size:30px; line-height:1; color:var(--v-ink); background:transparent; border:0; cursor:pointer; }
+.offer-reopen { display:block; width:100%; min-height:48px; padding:10px 16px; font:700 14px var(--v-font); color:var(--v-ink); text-decoration:underline; background:transparent; border:0; border-top:1px solid var(--v-rule); cursor:pointer; }
+.offer-reopen[hidden] { display:none; }
+/* kept high on phones, so the keyboard doesn't cover the email box */
+@media (max-width:600px){ .offer { margin:10vh auto auto; max-height:80vh; } }
+.offer-head { font-weight:800; font-size:19px; margin:0 0 14px; padding-right:40px; }
 .offer-row { display:flex; gap:10px; flex-wrap:wrap; }
 .offer .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .offer input[type=email] { flex:1 1 200px; min-width:0; min-height:48px; padding:10px 12px; font:500 16px var(--v-font); color:var(--v-ink); background:var(--v-paper); border:1px solid var(--v-field); border-radius:2px; }
-.offer .btn { flex:none; width:auto; }
+.offer .btn { flex:1 0 auto; width:auto; }
 .offer-trap { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
 .offer-note { font-size:13px; color:var(--v-soft); margin:10px 0 0; }
 .offer-note a { color:var(--v-ink); text-decoration:underline; }
@@ -128,7 +135,7 @@ h3 { font-size:20px; font-weight:800; }
 .offer-status:empty { display:none; }
 .offer-status.bad { color:var(--v-police); }
 .offer.sent .offer-row, .offer.sent .offer-note { display:none; }
-.offer.sent .offer-status { margin:0; }
+.offer.sent .offer-status { margin:14px 0 0; }
 
 /* caught: police lights, soft, at the edges of the screen */
 .police-flash { position:fixed; inset:0; z-index:60; pointer-events:none; }
