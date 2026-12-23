@@ -93,15 +93,34 @@
 
   // The $50-a-camera installation code: shown once the player is caught. The CRM emails it and files the lead.
   var OFFER_URL = 'https://crm.vigilantintegratedsecurity.ai/public/offer';
-  var offer = $('offer'), asked = false;
+  var offer = $('offer'), form = $('offer-form'), reopen = $('offer-reopen'), asked = false, closed = false;
+  var openOffer = function () {
+    if (offer.open) return;
+    if (offer.showModal) offer.showModal(); else offer.setAttribute('open', '');
+  };
+  var closeOffer = function () {
+    if (offer.close) offer.close(); else { offer.removeAttribute('open'); afterClose(); }
+  };
+  // Once someone closes the box it stays closed; a button under the game brings it back.
+  var afterClose = function () {
+    if (asked) return;
+    closed = true;
+    reopen.hidden = mode !== 'over';
+  };
+  if (offer) {
+    offer.addEventListener('close', afterClose);
+    offer.addEventListener('click', function (e) { if (e.target === offer) closeOffer(); });
+    $('offer-close').addEventListener('click', closeOffer);
+    reopen.addEventListener('click', function () { reopen.hidden = true; openOffer(); });
+  }
   var tellOffer = function (s, bad) {
     var el = $('offer-status');
     el.textContent = s;
     el.className = bad ? 'offer-status bad' : 'offer-status';
   };
-  if (offer) offer.addEventListener('submit', function (e) {
+  if (offer) form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var box = $('offer-email'), button = offer.querySelector('button');
+    var box = $('offer-email'), button = form.querySelector('[type=submit]');
     if (!box.value || !box.checkValidity()) { tellOffer('Enter your email address.', true); box.focus(); return; }
     button.disabled = true;
     tellOffer('Sending...');
@@ -113,6 +132,7 @@
       if (!r.ok) throw new Error(r.status);
       asked = true;
       offer.classList.add('sent');
+      reopen.hidden = true;
       tellOffer('Check your email. Your code is on its way.');
     }).catch(function () {
       button.disabled = false;
@@ -189,7 +209,7 @@
     box.style.display = 'none';
     svg.classList.remove('playing', 'alarmed');
     lights(false);
-    if (offer && !asked) offer.hidden = true;
+    if (offer) reopen.hidden = true;
     note('Nothing yet. The site is quiet.');
     draw();
   }
@@ -246,7 +266,11 @@
     svg.classList.remove('playing');
     svg.classList.add('alarmed');
     lights(true);
-    if (offer) offer.hidden = false;
+    if (offer && !asked) {
+      // a moment first, so the player sees what caught them
+      if (closed) reopen.hidden = false;
+      else timers.push(setTimeout(openOffer, 1200));
+    }
     box.style.display = '';
     // keep the label inside the map
     var shift = Math.min(0, W - 8 - (pos.x + 113));
