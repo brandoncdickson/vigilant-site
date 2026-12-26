@@ -33,16 +33,16 @@ body{background:var(--v-paper);color:var(--v-ink);cursor:default}
 .picks button{font:600 16px var(--v-font);background:none;border:0;border-bottom:3px solid transparent;color:var(--v-soft);min-height:48px;padding:0;cursor:pointer;margin-bottom:-1px}
 .picks button[aria-pressed="true"]{color:var(--v-ink);border-bottom-color:var(--v-ink)}
 .demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--mk-gap);align-items:start}
-.cam{margin:0;cursor:crosshair}
-.cam svg{display:block;width:100%;height:auto;border:1px solid var(--v-rule)}
-.cam figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--v-soft);padding-top:8px}
+.shot{margin:0;cursor:crosshair}
+.shot svg{display:block;width:100%;height:auto;border:1px solid var(--v-rule)}
+.shot figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--v-soft);padding-top:8px}
 .log{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--v-ink)}
 .log li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--v-rule);transition:opacity .25s}
 .log li.wait{opacity:0;visibility:hidden}
 .log time{color:var(--n-mark);font-weight:600;white-space:nowrap}
 .log b{display:block}
 .log span{color:var(--v-soft);font-size:14.5px}
-.lvl-priority{color:var(--v-police)}
+.log .lvl-priority{color:var(--v-police);font-size:inherit}
 .reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--mk-gap);margin-top:40px}
 .reach h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1.5px solid var(--v-ink)}
 .push{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;background:var(--v-shade);padding:14px;border-radius:2px}
@@ -134,7 +134,7 @@ dialog.call::backdrop{background:rgba(5,8,15,.82)}
       </div>
 
       <div class="demo">
-        <figure class="cam" id="cam">
+        <figure class="shot" id="cam">
           <svg id="scene" viewBox="0 0 800 500" role="img" aria-label="Drawing of a fenced lot at night with a storage container and a parked truck">
             <rect width="800" height="500" fill="#0b111d"/>
             <rect y="250" width="800" height="250" fill="#111a2a"/>
