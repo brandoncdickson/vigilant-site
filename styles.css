@@ -139,6 +139,9 @@ p { margin: 0 0 1em; }
 .affiliations .logo-card { width: 170px; height: 88px; }
 .affiliations .logo-card img { max-height: 56px; }
 .affiliations p { flex: 1 1 260px; max-width: 420px; margin: 0; color: var(--v-soft); }
+.affiliations.membership { margin-top: 12px; padding-top: 0; border-top: 0; }
+.affiliations.membership img { display: block; width: 189px; height: auto; margin: 0 -9px; }
+.affiliations.membership .legal { display: block; margin-top: 6px; font-size: 13px; }
 .cam-rows { border-top: 1px solid var(--v-rule); }
 .cam-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--v-rule); }
 .cam-row h3 { margin: 0 0 6px; }
